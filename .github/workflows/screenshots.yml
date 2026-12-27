@@ -1,0 +1,135 @@
+name: Capture application screenshots
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/screenshots.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: application-screenshots
+  cancel-in-progress: false
+
+jobs:
+  screenshots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install dashboard and browser dependencies
+        run: |
+          python -m pip install -r Task-1-Boston-House-Price/requirements.txt playwright
+          python -m playwright install --with-deps chromium
+      - name: Capture real application pages
+        shell: bash
+        run: |
+          python - <<'PY'
+          import os
+          import subprocess
+          import sys
+          import time
+          import urllib.request
+          from pathlib import Path
+          from playwright.sync_api import sync_playwright, expect
+
+          tasks = [
+              ("Task-1-Boston-House-Price", 8000),
+              ("Task-2-Loan-Approval", 8001),
+              ("Task-3-FLAN-T5", 8002),
+          ]
+          processes = []
+          try:
+              for folder, port in tasks:
+                  processes.append(subprocess.Popen([sys.executable, "app.py"], cwd=folder))
+                  for _ in range(90):
+                      try:
+                          with urllib.request.urlopen(f"http://127.0.0.1:{port}", timeout=1) as response:
+                              if response.status == 200:
+                                  break
+                      except OSError:
+                          time.sleep(1)
+                  else:
+                      raise RuntimeError(f"{folder} did not start")
+              with sync_playwright() as p:
+                  browser = p.chromium.launch(headless=True)
+                  page = browser.new_page(viewport={"width": 1440, "height": 1000}, device_scale_factor=1)
+                  page.set_default_timeout(120000)
+
+                  def capture(folder, name):
+                      target = Path(folder) / "screenshots" / name
+                      target.parent.mkdir(exist_ok=True)
+                      page.evaluate("window.scrollTo(0, 0)")
+                      page.screenshot(path=str(target), full_page=True, animations="disabled")
+                      print(f"Saved {target} ({target.stat().st_size} bytes)")
+
+                  for (folder, port), predict_id in zip(tasks[:2], ["#predictBtn", "#predict"]):
+                      page.goto(f"http://127.0.0.1:{port}", wait_until="networkidle")
+                      page.locator("#demo").click()
+                      expect(page.locator("#source")).to_have_text("Synthetic demo")
+                      expect(page.locator(predict_id)).to_be_enabled()
+                      page.locator(predict_id).click()
+                      expect(page.locator(predict_id)).to_be_enabled()
+                      capture(folder, "dashboard.png")
+
+                  folder, port = tasks[2]
+                  page.goto(f"http://127.0.0.1:{port}", wait_until="networkidle")
+                  for tab, image in [
+                      ("lab", "interactive-nlp-lab.png"),
+                      ("benchmark", "benchmark-dashboard.png"),
+                      ("compare", "decoding-comparator.png"),
+                      ("inspector", "architecture-inspector.png"),
+                  ]:
+                      page.locator(f'button[data-tab="{tab}"]').click()
+                      expect(page.locator(f"section#{tab}")).to_be_visible()
+                      capture(folder, image)
+                  browser.close()
+          finally:
+              for proc in processes:
+                  proc.terminate()
+              for proc in processes:
+                  proc.wait(timeout=10)
+
+          # Preserve existing README text, replacing only our own generated section.
+          sections = {
+              tasks[0][0]: ("Actual application running on the built-in synthetic dataset; not official evaluation results.",
+                            [("Boston Housing Lab", "dashboard.png")]),
+              tasks[1][0]: ("Actual application running on invented educational data; not a real credit decision or official dataset result.",
+                            [("Loan Model Lab", "dashboard.png")]),
+              tasks[2][0]: ("Actual FLAN-T5 application screens before model loading. No inference or benchmark results are fabricated.",
+                            [("Interactive NLP Lab", "interactive-nlp-lab.png"),
+                             ("Benchmark Dashboard", "benchmark-dashboard.png"),
+                             ("Decoding Comparator", "decoding-comparator.png"),
+                             ("Architecture Inspector", "architecture-inspector.png")]),
+          }
+          start = "<!-- application-screenshots:start -->"
+          end = "<!-- application-screenshots:end -->"
+          for folder, (caption, images) in sections.items():
+              path = Path(folder) / "README.md"
+              original = path.read_text(encoding="utf-8")
+              if start in original and end in original:
+                  before, remainder = original.split(start, 1)
+                  _, after = remainder.split(end, 1)
+                  original = before.rstrip() + "\n" + after.lstrip()
+              if folder == tasks[2][0] and "python app.py" not in original:
+                  original = original.rstrip() + "\n\n## Run the web application\n\nInstall the requirements and run `python app.py` from this folder. Open http://127.0.0.1:8002. The model downloads on first use.\n"
+              gallery = "\n\n".join(f"### {title}\n\n![{title}](screenshots/{image})" for title, image in images)
+              path.write_text(original.rstrip() + f"\n\n{start}\n## Application screenshots\n\n{caption}\n\n{gallery}\n{end}\n", encoding="utf-8")
+          PY
+      - name: Commit screenshots and README galleries
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add Task-1-Boston-House-Price/screenshots Task-1-Boston-House-Price/README.md Task-2-Loan-Approval/screenshots Task-2-Loan-Approval/README.md Task-3-FLAN-T5/screenshots Task-3-FLAN-T5/README.md
+          if git diff --cached --quiet; then
+            echo "Screenshots unchanged"
+            exit 0
+          fi
+          git commit -m "Add application screenshots and README galleries"
+          git pull --rebase origin main
+          git push origin HEAD:main
