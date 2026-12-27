@@ -57,4 +57,4 @@ No metrics are pre-filled or fabricated. Run the notebooks using the official da
 - The Boston dataset is historical; the race-derived B feature is excluded.
 - The loan task predicts historical labels for an educational benchmark, not actual eligibility.
 - FLAN-T5 can generate inaccurate responses; its benchmark is a small diagnostic, not a comprehensive evaluation.
-- Python packages and model are credited to their respective authors. Project workflow inspiration: [Subham Gupta's ShadowFox portfolio](https://github.com/Subhamgupta9/ShadowFox-ML-Engineer-Internship). The internship notebooks use independent implementations.
+- Python packages and model are credited to their respective authors. The internship notebooks use independent implementations.
