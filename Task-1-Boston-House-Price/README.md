@@ -12,3 +12,15 @@ Beginner option 2 | Regression
 **Outputs:** Trained pipeline, cross-validation results, held-out metrics, predictions and feature importance under `boston_results/`.
 
 Run on CPU in Colab; upload the official dataset when prompted. This is a historical educational exercise, not a current housing valuation tool.
+
+## Web dashboard
+
+Launch the working FastAPI dashboard (no external frontend build required):
+
+```bash
+cd Task-1-Boston-House-Price
+python -m pip install -r requirements.txt
+python app.py
+```
+
+Open http://127.0.0.1:8000 in your browser. Click **Run demo** to explore a clearly labeled synthetic dataset, or upload the official dataset for genuine model training. The dashboard compares six candidates, plots held-out results, and provides an interactive form. Model sessions are kept in local process memory, not persisted. The notebook remains the primary internship deliverable and includes more extensive tuning and analysis.
