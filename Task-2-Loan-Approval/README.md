@@ -12,3 +12,14 @@ Intermediate option 3 | Classification
 **Outputs:** Pipeline and aggregate results under `loan_results/`. Review exported predictions before any public upload.
 
 For numeric labels, verify which value means approved before setting the corresponding notebook variable. Do not use this model to decide real loan applications; historical labels can encode inequality and bias.
+
+## Web dashboard — Loan Model Lab
+
+From the repository root:
+```bash
+cd Task-2-Loan-Approval
+python -m pip install -r requirements.txt
+python app.py
+```
+
+Open http://127.0.0.1:8001. Run the synthetic demo or upload the official labeled CSV. If targets are numeric, explicitly confirm which value means historically approved. The dashboard displays six classifiers' cross-validation scores, held-out accuracy/precision/recall/F1/ROC-AUC, ROC curve, confusion matrix and an example prediction form. It predicts historical labels only, not real creditworthiness or decisions. Training sessions are held in local memory; use synthetic or authorized anonymized data rather than private applicant information. The notebook remains the primary internship deliverable with more extensive tuning and subgroup diagnostics.
