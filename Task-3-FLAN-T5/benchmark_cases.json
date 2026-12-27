@@ -1,0 +1,175 @@
+[
+  {
+    "id": "QA1",
+    "task": "Question Answering",
+    "prompt": "Context: The train leaves at 8 AM from Platform 3. Question: Which platform? Answer with only the platform number.",
+    "references": [
+      "3",
+      "platform 3"
+    ]
+  },
+  {
+    "id": "QA2",
+    "task": "Question Answering",
+    "prompt": "Context: Mira bought a green notebook and a blue pen. Question: What color was the notebook? Answer with one word.",
+    "references": [
+      "green"
+    ]
+  },
+  {
+    "id": "QA3",
+    "task": "Question Answering",
+    "prompt": "Context: The museum is closed on Monday and opens at noon on Tuesday. Question: Which day is the museum closed? Answer with one word.",
+    "references": [
+      "Monday"
+    ]
+  },
+  {
+    "id": "QA4",
+    "task": "Question Answering",
+    "prompt": "Context: A school planted 12 oak trees and 8 maple trees. Question: How many maple trees were planted? Give only the number.",
+    "references": [
+      "8",
+      "eight"
+    ]
+  },
+  {
+    "id": "SA1",
+    "task": "Sentiment",
+    "prompt": "Classify as positive or negative. Reply with one word: The new headphones are comfortable and sound excellent.",
+    "references": [
+      "positive"
+    ]
+  },
+  {
+    "id": "SA2",
+    "task": "Sentiment",
+    "prompt": "Classify as positive or negative. Reply with one word: The package arrived broken and customer support ignored me.",
+    "references": [
+      "negative"
+    ]
+  },
+  {
+    "id": "SA3",
+    "task": "Sentiment",
+    "prompt": "Classify as positive or negative. Reply with one word: I enjoyed every minute of the workshop.",
+    "references": [
+      "positive"
+    ]
+  },
+  {
+    "id": "SA4",
+    "task": "Sentiment",
+    "prompt": "Classify as positive or negative. Reply with one word: The app repeatedly crashes and loses my notes.",
+    "references": [
+      "negative"
+    ]
+  },
+  {
+    "id": "AR1",
+    "task": "Arithmetic",
+    "prompt": "Give only the numerical answer: 12 plus 9.",
+    "references": [
+      "21",
+      "twenty one"
+    ]
+  },
+  {
+    "id": "AR2",
+    "task": "Arithmetic",
+    "prompt": "Give only the numerical answer: A box has 5 pencils. How many pencils are in 4 identical boxes?",
+    "references": [
+      "20",
+      "twenty"
+    ]
+  },
+  {
+    "id": "AR3",
+    "task": "Arithmetic",
+    "prompt": "Give only the numerical answer: What is 30 minus 14?",
+    "references": [
+      "16",
+      "sixteen"
+    ]
+  },
+  {
+    "id": "AR4",
+    "task": "Arithmetic",
+    "prompt": "Give only the numerical answer: Divide 24 equally among 6 students. How many does each receive?",
+    "references": [
+      "4",
+      "four"
+    ]
+  },
+  {
+    "id": "SU1",
+    "task": "Summarization",
+    "prompt": "Summarize in one sentence: A local bakery introduced reusable bread bags. Customers receive a discount when they bring the bags back. The change reduces plastic waste.",
+    "references": [
+      "A bakery reduces plastic waste with reusable bread bags and discounts for returning them.",
+      "A bakery gives discounts to customers who reuse bread bags to reduce plastic waste."
+    ]
+  },
+  {
+    "id": "SU2",
+    "task": "Summarization",
+    "prompt": "Summarize in one sentence: A small village installed solar lights along its main road. The lights operate after sunset and reduce electricity use.",
+    "references": [
+      "A village installed solar streetlights to reduce electricity use.",
+      "The village uses solar lights along its main road after sunset to save electricity."
+    ]
+  },
+  {
+    "id": "SU3",
+    "task": "Summarization",
+    "prompt": "Summarize in one sentence: The robotics club built a low-cost soil moisture monitor. It alerts gardeners when plants need water and helps reduce unnecessary watering.",
+    "references": [
+      "A robotics club built an inexpensive soil moisture monitor to help gardeners water plants efficiently.",
+      "The robotics club created a monitor that alerts gardeners when plants need water."
+    ]
+  },
+  {
+    "id": "SU4",
+    "task": "Summarization",
+    "prompt": "Summarize in one sentence: The university extended its library hours during exam week. Students can now study until 10 PM instead of 7 PM.",
+    "references": [
+      "The university library stays open until 10 PM during exam week.",
+      "The university extended library hours by three hours during exams."
+    ]
+  },
+  {
+    "id": "TR1",
+    "task": "Translation",
+    "prompt": "Translate English to German: Good morning.",
+    "references": [
+      "Guten Morgen."
+    ]
+  },
+  {
+    "id": "TR2",
+    "task": "Translation",
+    "prompt": "Translate English to German: The book is on the table.",
+    "references": [
+      "Das Buch liegt auf dem Tisch.",
+      "Das Buch ist auf dem Tisch."
+    ]
+  },
+  {
+    "id": "TR3",
+    "task": "Translation",
+    "prompt": "Translate English to German: I drink water every day.",
+    "references": [
+      "Ich trinke jeden Tag Wasser.",
+      "Ich trinke täglich Wasser."
+    ]
+  },
+  {
+    "id": "TR4",
+    "task": "Translation",
+    "prompt": "Translate English to German: Where is the train station?",
+    "references": [
+      "Wo ist der Bahnhof?",
+      "Wo befindet sich der Bahnhof?"
+    ]
+  }
+]
