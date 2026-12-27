@@ -24,3 +24,13 @@ python app.py
 ```
 
 Open http://127.0.0.1:8000 in your browser. Click **Run demo** to explore a clearly labeled synthetic dataset, or upload the official dataset for genuine model training. The dashboard compares six candidates, plots held-out results, and provides an interactive form. Model sessions are kept in local process memory, not persisted. The notebook remains the primary internship deliverable and includes more extensive tuning and analysis.
+
+<!-- application-screenshots:start -->
+## Application screenshots
+
+Actual application running on the built-in synthetic dataset; not official evaluation results.
+
+### Boston Housing Lab
+
+![Boston Housing Lab](screenshots/dashboard.png)
+<!-- application-screenshots:end -->

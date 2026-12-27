@@ -23,3 +23,13 @@ python app.py
 ```
 
 Open http://127.0.0.1:8001. Run the synthetic demo or upload the official labeled CSV. If targets are numeric, explicitly confirm which value means historically approved. The dashboard displays six classifiers' cross-validation scores, held-out accuracy/precision/recall/F1/ROC-AUC, ROC curve, confusion matrix and an example prediction form. It predicts historical labels only, not real creditworthiness or decisions. Training sessions are held in local memory; use synthetic or authorized anonymized data rather than private applicant information. The notebook remains the primary internship deliverable with more extensive tuning and subgroup diagnostics.
+
+<!-- application-screenshots:start -->
+## Application screenshots
+
+Actual application running on invented educational data; not a real credit decision or official dataset result.
+
+### Loan Model Lab
+
+![Loan Model Lab](screenshots/dashboard.png)
+<!-- application-screenshots:end -->

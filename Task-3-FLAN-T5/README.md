@@ -12,3 +12,29 @@ Advanced | NLP and model evaluation
 **Outputs:** Benchmark predictions, quality tables, efficiency tables, prompt sensitivity and model metadata under `flan_t5_results/`. Real inference and results are generated on execution, not pre-populated.
 
 **Limitation:** The small educational benchmark does not establish general model quality. Inspect answers manually. Credit: Google FLAN-T5, Apache 2.0.
+
+## Run the web application
+
+Install the requirements and run `python app.py` from this folder. Open http://127.0.0.1:8002. The model downloads on first use.
+
+<!-- application-screenshots:start -->
+## Application screenshots
+
+Actual FLAN-T5 application screens before model loading. No inference or benchmark results are fabricated.
+
+### Interactive NLP Lab
+
+![Interactive NLP Lab](screenshots/interactive-nlp-lab.png)
+
+### Benchmark Dashboard
+
+![Benchmark Dashboard](screenshots/benchmark-dashboard.png)
+
+### Decoding Comparator
+
+![Decoding Comparator](screenshots/decoding-comparator.png)
+
+### Architecture Inspector
+
+![Architecture Inspector](screenshots/architecture-inspector.png)
+<!-- application-screenshots:end -->
