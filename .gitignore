@@ -1,0 +1,29 @@
+# Python / Jupyter
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+.env
+.env.*
+# Local data, generated outputs and large model files
+data/
+datasets/
+boston_results/
+loan_results/
+flan_t5_results/
+*.csv
+*.xlsx
+*.xls
+*.data
+*.joblib
+*.pkl
+*.safetensors
+*.pt
+*.bin
+*.onnx
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
